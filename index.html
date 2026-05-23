@@ -94,8 +94,8 @@
                             <input type="text" id="bio-nisn" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="Nomor Induk Siswa Nasional">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-slate-700 mb-2">Asal Sekolah</label>
-                            <input type="text" id="bio-sekolah" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="Contoh: SMAN 11 Pangkep">
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Kelas</label>
+                            <input type="text" id="bio-kelas" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="Contoh: X.1 / X.2">
                         </div>
                     </div>
                     <div class="pt-4">
@@ -175,7 +175,7 @@
                 <div class="bg-slate-50 rounded-xl p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-2 text-sm border border-slate-200">
                     <p><strong>Nama Lengkap:</strong> <span id="res-nama">-</span></p>
                     <p><strong>NISN:</strong> <span id="res-nisn">-</span></p>
-                    <p><strong>Asal Sekolah:</strong> <span id="res-sekolah">-</span></p>
+                    <p><strong>Kelas:</strong> <span id="res-kelas">-</span></p>
                 </div>
 
                 <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-indigo-100 rounded-2xl p-6 text-center mb-8">
@@ -269,7 +269,7 @@
             { id: 9, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya mampu menyelesaikan soal hitungan matematika serumit apapun dengan teliti." },
             { id: 10, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya mudah menemukan pola rahasia, hubungan kausalitas (sebab-akibat), atau rumus logika." },
             { id: 11, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya terampil mengolah data, membuat bagan grafik, atau mengkategorikan informasi numerik." },
-            { id: 12, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya mampu memikirkan jalan keluar masalah dengan penalaran yang logis dan ilmiah." },
+            { id: 12, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya mampu memikirkan jalan keluar masalah dengan penalaran yang logis and ilmiah." },
             { id: 13, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya mahir melakukan perhitungan perkiraan (estimasi) biaya atau jumlah tanpa kalkulator." },
             { id: 14, kecId: 2, kategori: "Logis-Matematis (Minat)", teks: "Saya sangat tertarik mencoba teka-teki logika, catur, atau permainan angka misterius." },
             { id: 15, kecId: 2, kategori: "Logis-Matematis (Minat)", teks: "Saya senang menonton atau membaca konten bertema eksperimen sains dan teknologi." },
@@ -456,7 +456,6 @@
                 skorKecerdasan[soal.kecId] += jawabanSiswa[soal.id];
             });
 
-            // SISTEM BARU: Menghitung rata-rata berbobot agar seimbang antara IPA dan IPS
             let totalSkorIPA = 0;
             let jumlahKategoriIPA = 0;
             let totalSkorIPS = 0;
@@ -495,7 +494,6 @@
                 tbody.innerHTML += row;
             }
 
-            // Membandingkan nilai rata-rata murni tiap rumpun (Penyeimbang Adil)
             let rataRataIPA = totalSkorIPA / jumlahKategoriIPA;
             let rataRataIPS = totalSkorIPS / jumlahKategoriIPS;
 
@@ -504,9 +502,10 @@
                 ? "Berdasarkan analisis rata-rata potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Eksakta (Logika, Spasial, Visual, dan Alam). Anda disarankan untuk masuk ke Jurusan MIPA."
                 : "Berdasarkan analisis rata-rata potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Sosial-Humaniora (Bahasa, Interpersonal, Intrapersonal, Musikal, dan Filsafat). Anda disarankan untuk masuk ke Jurusan IPS.";
 
+            // Sinkronisasi data ke tampilan ringkasan dan PDF hasil
             document.getElementById('res-nama').innerText = document.getElementById('bio-nama').value;
             document.getElementById('res-nisn').innerText = document.getElementById('bio-nisn').value;
-            document.getElementById('res-sekolah').innerText = document.getElementById('bio-sekolah').value;
+            document.getElementById('res-kelas').innerText = document.getElementById('bio-kelas').value;
             document.getElementById('ttd-nama').innerText = document.getElementById('bio-nama').value;
             
             document.getElementById('res-rekomendasi').innerText = rekomendasiAkhir;
