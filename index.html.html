@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TES BAKAT DAN MINAT SMAN 11 PANGKAJENE DAN KEPULAUAN</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* CSS KHUSUS CETAK PDF: Memastikan isi tidak kosong dan rapi */
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            /* Sembunyikan Header sekolah atas, footer, petunjuk, dan semua tombol saat jadi PDF */
+            header, footer, .no-print, #section-biodata, #section-tes, .action-buttons, #petunjuk-pengerjaan {
+                display: none !important;
+            }
+            /* Tampilkan HANYA area hasil laporan */
+            #section-hasil {
+                display: block !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            #pdf-area {
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            /* Supaya warna background grafik persentase tetap muncul di PDF */
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+    <header class="bg-gradient-to-r from-blue-900 to-indigo-800 text-white py-14 px-4 shadow-lg text-center">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight">
+                TES BAKAT DAN MINAT <br class="hidden md:inline"> SMAN 11 PANGKAJENE DAN KEPULAUAN
+            </h1>
+            <p class="text-blue-100 mt-4 text-sm md:text-base font-normal max-w-2xl mx-auto leading-relaxed">
+                Tes Bakat dan Minat ini membantu anda menemukan potensi terbaik anda, pilihan jurusan sesuai kepribadian anda, rekomendasi ekstrakurikuler, dan pilihan jurusan di perguruan tinggi kedepannya.
+            </p>
+        </div>
+    </header>
+
+    <main class="flex-grow container max-w-4xl mx-auto px-4 py-8">
+
+        <section id="section-biodata" class="space-y-6">
+            
+            <div id="petunjuk-pengerjaan" class="bg-amber-50 border border-amber-200 rounded-2xl p-6 md:p-8 shadow-sm">
+                <h3 class="text-lg font-bold text-amber-900 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Petunjuk Pengerjaan:
+                </h3>
+                <ol class="list-decimal list-inside space-y-3 text-sm text-amber-950 font-medium">
+                    <li>Bacalah setiap pernyataan dengan teliti dan jujur sesuai dengan kondisi dirimu yang sebenarnya dalam kehidupan sehari-hari.</li>
+                    <li>Tidak ada jawaban "benar" atau "salah". Jawaban terbaik adalah jawaban yang paling menggambarkan dirimu.</li>
+                    <li>Isilah lembar jawaban dengan memilih ketentuan sebagai berikut:
+                        <ul class="list-disc list-inside ml-6 mt-1.5 space-y-1 text-amber-900 font-normal">
+                            <li><span class="font-semibold text-amber-950">Sangat Tidak Sesuai</span> (Sama sekali bukan mencerminkan diriku)</li>
+                            <li><span class="font-semibold text-amber-950">Tidak Sesuai</span> (Jarang mencerminkan diriku)</li>
+                            <li><span class="font-semibold text-amber-950">Sesuai</span> (Sering mencerminkan diriku)</li>
+                            <li><span class="font-semibold text-amber-950">Sangat Sesuai</span> (Sangat mencerminkan diriku)</li>
+                        </ul>
+                    </li>
+                    <li>Kerjakan secara mandiri dan jangan terpengaruh oleh jawaban atau pilihan jurusan temanmu.</li>
+                    <li>Hasil Pengerjaan dapat langsung di download.</li>
+                    <li class="text-indigo-700 font-bold">Selamat Mengerjakan.</li>
+                </ol>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-6 md:p-10 border border-slate-100">
+                <div class="border-b border-slate-100 pb-4 mb-6">
+                    <h2 class="text-2xl font-bold text-slate-950">Biodata Peserta Didik</h2>
+                    <p class="text-sm text-slate-500">Silakan isi data diri Anda dengan lengkap dan benar sebelum memulai tes penjurusan.</p>
+                </div>
+                <form id="form-biodata" onsubmit="mulaiTes(event)" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Nama Lengkap</label>
+                        <input type="text" id="bio-nama" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">NISN</label>
+                            <input type="text" id="bio-nisn" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="Nomor Induk Siswa Nasional">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Asal Sekolah</label>
+                            <input type="text" id="bio-sekolah" required class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition" placeholder="Contoh: SMAN 11 Pangkep">
+                        </div>
+                    </div>
+                    <div class="pt-4">
+                        <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-4 px-6 rounded-xl shadow-md transition transform hover:-translate-y-0.5 cursor-pointer">
+                            Mulai Tes Penjurusan &rarr;
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <section id="section-tes" class="hidden bg-white rounded-2xl shadow-xl p-6 md:p-8 border border-slate-100">
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-indigo-600" id="info-kategori">Memuat Kategori...</span>
+                    <h3 class="text-xl font-bold text-slate-950" id="judul-soal">Soal No. 1</h3>
+                </div>
+                <span class="bg-indigo-50 text-indigo-700 px-4 py-1.5 rounded-full text-sm font-bold" id="progres-teks">1 / 72</span>
+            </div>
+
+            <div class="mb-8">
+                <p class="text-xl text-slate-800 font-medium leading-relaxed min-h-[70px]" id="teks-soal">Memuat pertanyaan...</p>
+            </div>
+
+            <div class="space-y-3 mb-8">
+                <label class="flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="jawaban" value="4" class="w-5 h-5 text-indigo-600 focus:ring-indigo-500">
+                    <span class="ml-4 font-medium text-slate-700">Sangat Sesuai</span>
+                </label>
+                <label class="flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="jawaban" value="3" class="w-5 h-5 text-indigo-600 focus:ring-indigo-500">
+                    <span class="ml-4 font-medium text-slate-700">Sesuai</span>
+                </label>
+                <label class="flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="jawaban" value="2" class="w-5 h-5 text-indigo-600 focus:ring-indigo-500">
+                    <span class="ml-4 font-medium text-slate-700">Tidak Sesuai</span>
+                </label>
+                <label class="flex items-center p-4 border border-slate-200 rounded-xl cursor-pointer hover:bg-slate-50 transition">
+                    <input type="radio" name="jawaban" value="1" class="w-5 h-5 text-indigo-600 focus:ring-indigo-500">
+                    <span class="ml-4 font-medium text-slate-700">Sangat Tidak Sesuai</span>
+                </label>
+            </div>
+
+            <div class="flex justify-between items-center gap-4 border-t border-slate-100 pt-6 mb-8">
+                <button onclick="soalSebelumnya()" id="btn-prev" class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl font-medium transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    &larr; Sebelumnya
+                </button>
+                
+                <button onclick="soalSelanjutnya()" id="btn-next" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-medium transition cursor-pointer">
+                    Selanjutnya &rarr;
+                </button>
+
+                <button onclick="hitungHasil()" id="btn-submit" class="hidden px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold transition shadow-md cursor-pointer">
+                    Kirim Jawaban & Lihat Hasil
+                </button>
+            </div>
+
+            <div>
+                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Peta Nomor Soal</h4>
+                <div id="grid-navigasi" class="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-12 gap-2">
+                    </div>
+                <div class="flex gap-4 mt-4 text-xs font-medium text-slate-500">
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-emerald-500 rounded"></span> Sudah dikerjakan</div>
+                    <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-amber-400 rounded"></span> Belum dikerjakan</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="section-hasil" class="hidden bg-white rounded-2xl shadow-xl p-6 md:p-10 border border-slate-100">
+            <div id="pdf-area" class="p-2">
+                <div class="text-center border-b-4 border-slate-950 pb-6 mb-6">
+                    <h2 class="text-2xl font-black text-slate-950 uppercase tracking-tight">LAPORAN HASIL TES BAKAT DAN MINAT</h2>
+                    <h3 class="text-xl font-bold text-slate-800">SMAN 11 PANGKAJENE DAN KEPULAUAN</h3>
+                    <p class="text-xs text-slate-500 mt-1">Evaluasi Penjurusan Kelas X Berdasarkan Teori Multiple Intelligences Gardner</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-xl p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-2 text-sm border border-slate-200">
+                    <p><strong>Nama Lengkap:</strong> <span id="res-nama">-</span></p>
+                    <p><strong>NISN:</strong> <span id="res-nisn">-</span></p>
+                    <p><strong>Asal Sekolah:</strong> <span id="res-sekolah">-</span></p>
+                </div>
+
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 border border-indigo-100 rounded-2xl p-6 text-center mb-8">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-600 mb-1">Rekomendasi Peminatan / Jurusan Utama</h4>
+                    <div class="text-3xl font-extrabold text-indigo-950 tracking-tight" id="res-rekomendasi">MEMUAT...</div>
+                    <p class="text-sm text-slate-600 mt-2 max-w-xl mx-auto leading-relaxed" id="res-deskripsi-jurusan">-</p>
+                </div>
+
+                <div class="mb-8">
+                    <h4 class="text-md font-bold text-slate-900 mb-4 border-b border-slate-100 pb-2">Analisis Persentase Kecerdasan & Saran Pengembangan</h4>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs md:text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 border-b border-slate-300 text-slate-700">
+                                    <th class="p-3 font-semibold">Tipe Kecerdasan (Rumpun)</th>
+                                    <th class="p-3 font-semibold w-1/4">Grafik Persentase</th>
+                                    <th class="p-3 font-semibold">Saran Kegiatan Ekstrakurikuler</th>
+                                    <th class="p-3 font-semibold">Rekomendasi Program Studi Kuliah</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabel-skor-body">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="text-right text-[11px] font-medium text-slate-700 mb-2">
+                    Pangkajene, <span id="tanggal-cetak">Tanggal Sekarang</span>
+                </div>
+                <div class="grid grid-cols-3 gap-4 text-center text-[11px] pt-4 border-t border-slate-200">
+                    <div>
+                        <p class="font-medium text-slate-600">Peserta Didik,</p>
+                        <div class="h-16"></div>
+                        <p class="font-bold border-b border-slate-400 inline-block px-4" id="ttd-nama">Nama Siswa</p>
+                    </div>
+                    <div>
+                        <p class="font-medium text-slate-600">Orang Tua / Wali Siswa,</p>
+                        <div class="h-16"></div>
+                        <p class="font-bold border-b border-slate-400 inline-block px-4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    </div>
+                    <div>
+                        <p class="font-medium text-slate-600">Guru Bimbingan Konseling,</p>
+                        <div class="h-16"></div>
+                        <p class="font-bold border-b border-slate-400 inline-block px-4">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-4 action-buttons">
+                <button onclick="downloadPDF()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v1M12 4v12m0 0l3-3m-3 3l-3-3"/></svg>
+                    Unduh Hasil (PDF)
+                </button>
+                <button onclick="kembaliKeAwal()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 px-6 rounded-xl transition cursor-pointer text-center">
+                    Kembali ke Halaman Awal
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 text-center py-4 text-xs border-t border-slate-800">
+        &copy; 2026 SMAN 11 Pangkajene dan Kepulauan. All Rights Reserved.
+    </footer>
+
+    <script>
+        const dataKecerdasan = {
+            1: { nama: "Linguistik (Bahasa)", tipe: "IPS", eskul: "Debat, Jurnalistik, KIR Sosial", kuliah: "Hukum, Komunikasi, Sastra, Hubungan Internasional" },
+            2: { nama: "Logis-Matematis", tipe: "IPA", eskul: "Olimpiade Sains, Robotik, KIR Sains", kuliah: "Matematika, Teknik Informatika, Akuntansi, Fisika" },
+            3: { nama: "Visual-Spasial", tipe: "IPA", eskul: "Fotografi, Desain Grafis, Seni Rupa", kuliah: "Arsitektur, DKV, Teknik Sipil, Perencanaan Wilayah" },
+            4: { nama: "Kinestetik (Jasmani)", tipe: "IPS", eskul: "Futsal, Basket, Paskibraka, Silat", kuliah: "Ilmu Keolahragaan, Fisioterapi, Militer/Kepolisian" },
+            5: { nama: "Musikal", tipe: "IPS", eskul: "Paduan Suara, Band, Marching Band", kuliah: "Seni Musik, Musikologi, Audio Engineering" },
+            6: { nama: "Interpersonal (Sosial)", tipe: "IPS", eskul: "OSIS, MPK, PMR, Pramuka", kuliah: "Psikologi, Manajemen, Sosiologi, Ilmu Politik" },
+            7: { nama: "Intrapersonal (Mandiri)", tipe: "IPS", eskul: "Klub Penulis, Rohis/Rokris", kuliah: "Psikologi Klinis, Filsafat, Bimbingan Konseling" },
+            8: { nama: "Naturalis (Alam)", tipe: "IPA", eskul: "Pencinta Alam (Sispala), Go-Green", kuliah: "Kedokteran Hewan, Biologi, Pertanian, Kehutanan" },
+            9: { nama: "Eksistensial", tipe: "IPS", eskul: "Forum Diskusi Sosial, Karya Tulis Ilmiah", kuliah: "Antropologi, Sosiologi, Ilmu Sejarah, Filsafat" }
+        };
+
+        const soalList = [
+            // 1. LINGUISTIK
+            { id: 1, kecId: 1, kategori: "Linguistik (Bakat)", teks: "Saya mampu menyusun kata-kata dengan baik saat berbicara atau menulis esai." },
+            { id: 2, kecId: 1, kategori: "Linguistik (Bakat)", teks: "Saya dengan mudah memahami makna kata baru atau istilah asing saat membaca buku." },
+            { id: 3, kecId: 1, kategori: "Linguistik (Bakat)", teks: "Saya mahir meyakinkan orang lain melalui argumen atau penjelasan lisan saya." },
+            { id: 4, kecId: 1, kategori: "Linguistik (Bakat)", teks: "Saya terampil mengingat nama tokoh, kutipan kata, atau fakta tertulis secara cepat." },
+            { id: 5, kecId: 1, kategori: "Linguistik (Bakat)", teks: "Saya mampu menemukan kesalahan tata bahasa atau penulisan dalam sebuah teks berita." },
+            { id: 6, kecId: 1, kategori: "Linguistik (Minat)", teks: "Saya sangat suka membaca buku cerita, artikel, novel, atau berita di waktu luang." },
+            { id: 7, kecId: 1, kategori: "Linguistik (Minat)", teks: "Saya tertarik mengikuti kegiatan diskusi, debat, permainan teka-teki silang, atau menulis jurnal." },
+            { id: 8, kecId: 1, kategori: "Linguistik (Minat)", teks: "Saya senang mendengarkan rekaman audio (podcast), pidato, atau pembahasan seputar sastra." },
+
+            // 2. LOGIS-MATEMATIS
+            { id: 9, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya mampu menyelesaikan soal hitungan matematika serumit apapun dengan teliti." },
+            { id: 10, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya mudah menemukan pola rahasia, hubungan kausalitas (sebab-akibat), atau rumus logika." },
+            { id: 11, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya terampil mengolah data, membuat bagan grafik, atau mengkategorikan informasi numerik." },
+            { id: 12, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya mampu memikirkan jalan keluar masalah dengan penalaran yang logis dan ilmiah." },
+            { id: 13, kecId: 2, kategori: "Logis-Matematis (Bakat)", teks: "Saya mahir melakukan perhitungan perkiraan (estimasi) biaya atau jumlah tanpa kalkulator." },
+            { id: 14, kecId: 2, kategori: "Logis-Matematis (Minat)", teks: "Saya sangat tertarik mencoba teka-teki logika, catur, atau permainan angka misterius." },
+            { id: 15, kecId: 2, kategori: "Logis-Matematis (Minat)", teks: "Saya senang menonton atau membaca konten bertema eksperimen sains dan teknologi." },
+            { id: 16, kecId: 2, kategori: "Logis-Matematis (Minat)", teks: "Saya suka merancang strategi atau alur program kerja secara runtut dan sistematis." },
+
+            // 3. VISUAL-SPASIAL
+            { id: 17, kecId: 3, kategori: "Visual-Spasial (Bakat)", teks: "Saya mampu membayangkan bentuk benda 3 dimensi di dalam pikiran saya dengan jelas." },
+            { id: 18, kecId: 3, kategori: "Visual-Spasial (Bakat)", teks: "Saya sangat mudah membaca peta, arah navigasi kompas, ataupun sketsa denah ruangan." },
+            { id: 19, kecId: 3, kategori: "Visual-Spasial (Bakat)", teks: "Saya terampil menyelaraskan kombinasi warna, tata letak dekorasi, atau sudut foto." },
+            { id: 20, kecId: 3, kategori: "Visual-Spasial (Bakat)", teks: "Saya mampu membuat gambar sketsa, diagram alir, atau coretan ilustrasi yang informatif." },
+            { id: 21, kecId: 3, kategori: "Visual-Spasial (Bakat)", teks: "Saya mahir mengenali perubahan kecil pada bentuk ruangan atau posisi barang." },
+            { id: 22, kecId: 3, kategori: "Visual-Spasial (Minat)", teks: "Saya senang melukis, mendesain baju/grafis, memotret objek, atau membuat kerajinan tangan." },
+            { id: 23, kecId: 3, kategori: "Visual-Spasial (Minat)", teks: "Saya tertarik pada karya seni rupa, film animasi, arsitektur gedung, atau model maket." },
+            { id: 24, kecId: 3, kategori: "Visual-Spasial (Minat)", teks: "Saya suka menghabiskan waktu menyusun lego, puzzle gambar besar, atau teka-teki geometri." },
+
+            // 4. KINESTETIK
+            { id: 25, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya memiliki koordinasi tubuh yang baik saat berolahraga atau menari." },
+            { id: 26, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya terampil menggunakan alat perkakas, jarum jahit, atau merakit bagian mesin kecil." },
+            { id: 27, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya mampu meniru gerakan fisik atau bahasa tubuh orang lain secara cepat." },
+            { id: 28, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya memiliki keseimbangan, kekuatan, dan ketahanan fisik yang di atas rata-rata." },
+            { id: 29, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya dapat menyampaikan ekspresi emosi secara meyakinkan lewat mimik muka dan gestur tubuh." },
+            { id: 30, kecId: 4, kategori: "Kinestetik (Minat)", teks: "Saya lebih menyukai aktivitas lapangan yang bergerak bebas daripada duduk diam di kelas." },
+            { id: 31, kecId: 4, kategori: "Kinestetik (Minat)", teks: "Saya gemar berolahraga, menari tradisional, melakukan aksi drama teater, atau bela diri." },
+            { id: 32, kecId: 4, kategori: "Kinestetik (Minat)", teks: "Saya senang membongkar pasang benda untuk mencari tahu cara kerjanya secara langsung." },
+
+            // 5. MUSIKAL
+            { id: 33, kecId: 5, kategori: "Musikal (Bakat)", teks: "Saya mampu mengenali nada yang sumbang atau meleset dalam sebuah lagu." },
+            { id: 34, kecId: 5, kategori: "Musikal (Bakat)", teks: "Saya mudah mengikuti ketukan ritme perkusi atau pola irama musik baru." },
+            { id: 35, kecId: 5, kategori: "Musikal (Bakat)", teks: "Saya terampil memainkan instrumen musik atau menyanyi dengan intonasi yang pas." },
+            { id: 36, kecId: 5, kategori: "Musikal (Bakat)", teks: "Saya dapat mengingat melodi sebuah lagu dengan cepat meskipun baru sekali dengar." },
+            { id: 37, kecId: 5, kategori: "Musikal (Bakat)", teks: "Saya mampu membedakan suara alat musik yang berbeda dalam suatu pertunjukan orkestra/band." },
+            { id: 38, kecId: 5, kategori: "Musikal (Minat)", teks: "Saya sering belajar, bekerja, atau beraktivitas sambil bersenandung dan mendengarkan musik." },
+            { id: 39, kecId: 5, kategori: "Musikal (Minat)", teks: "Saya sangat tertarik mempelajari kunci instrumen musik baru atau teknik vokal." },
+            { id: 40, kecId: 5, kategori: "Musikal (Minat)", teks: "Saya suka mengoleksi daftar lagu (playlist), menonton konser, atau menulis lirik lagu pendek." },
+
+            // 6. INTERPERSONAL
+            { id: 41, kecId: 6, kategori: "Interpersonal (Bakat)", teks: "Saya mampu memahami perasaan, suasana hati, atau motivasi tersembunyi dari teman saya." },
+            { id: 42, kecId: 6, kategori: "Interpersonal (Bakat)", teks: "Saya mudah beradaptasi dan berteman akrab dengan lingkungan sosial atau orang baru." },
+            { id: 43, kecId: 6, kategori: "Interpersonal (Bakat)", teks: "Saya mahir menengahi konflik, mendamaikan pertengkaran, atau memimpin kerja kelompok." },
+            { id: 44, kecId: 6, kategori: "Interpersonal (Bakat)", teks: "Saya mampu berkomunikasi dengan lancar sehingga orang lain merasa nyaman bercerita kepada saya." },
+            { id: 45, kecId: 6, kategori: "Interpersonal (Bakat)", teks: "Saya pandai membaca isyarat sosial nonverbal, seperti tatapan mata atau perubahan raut wajah." },
+            { id: 46, kecId: 6, kategori: "Interpersonal (Minat)", teks: "Saya sangat senang terlibat dalam kepanitiaan sekolah, kerja bakti, atau organisasi sosial." },
+            { id: 47, kecId: 6, kategori: "Interpersonal (Minat)", teks: "Saya menyukai aktivitas yang melibatkan kerja tim dibanding bekerja sendirian." },
+            { id: 48, kecId: 6, kategori: "Interpersonal (Minat)", teks: "Saya merasa bahagia ketika bisa membantu memberikan solusi atas masalah pribadi orang lain." },
+
+            // 7. INTRAPERSONAL
+            { id: 49, kecId: 7, kategori: "Intrapersonal (Bakat)", teks: "Saya sangat mengenali kekuatan terbesar dan kelemahan utama yang ada pada diri saya." },
+            { id: 50, kecId: 7, kategori: "Intrapersonal (Bakat)", teks: "Saya mampu mengendalikan emosi dengan baik saat menghadapi situasi penuh tekanan." },
+            { id: 51, kecId: 7, kategori: "Intrapersonal (Bakat)", teks: "Saya selalu menetapkan target hidup pribadi yang jelas serta tahu cara mencapainya." },
+            { id: 52, kecId: 7, kategori: "Intrapersonal (Bakat)", teks: "Saya mampu belajar dari kesalahan masa lalu tanpa larut dalam penyesalan mendalam." },
+            { id: 53, kecId: 7, kategori: "Intrapersonal (Bakat)", teks: "Saya memiliki prinsip hidup yang kuat dan tidak mudah ikut-ikutan tren lingkungan." },
+            { id: 54, kecId: 7, kategori: "Intrapersonal (Minat)", teks: "Saya senang meluangkan waktu untuk merenung sendiri (me-time) menganalisis perkembangan diri." },
+            { id: 55, kecId: 7, kategori: "Intrapersonal (Minat)", teks: "Saya tertarik menulis buku harian (diary), blog pribadi, atau membaca buku motivasi diri." },
+            { id: 56, kecId: 7, kategori: "Intrapersonal (Minat)", teks: "Saya suka melakukan evaluasi mandiri atas perilaku saya setiap malam sebelum tidur." },
+
+            // 8. NATURALIS
+            { id: 57, kecId: 8, kategori: "Naturalis (Bakat)", teks: "Saya mampu membedakan jenis-jenis tanaman, daun, hewan, atau kontur bebatuan dengan teliti." },
+            { id: 58, kecId: 8, kategori: "Naturalis (Bakat)", teks: "Saya mahir mengenali tanda-tanda perubahan cuaca, arah angin, atau kondisi ekosistem alam." },
+            { id: 59, kecId: 8, kategori: "Naturalis (Bakat)", teks: "Saya memiliki kemampuan merawat hewan peliharaan atau tanaman hingga tumbuh subur." },
+            { id: 60, kecId: 8, kategori: "Naturalis (Bakat)", teks: "Saya mudah mendeteksi pencemaran lingkungan atau ketidakseimbangan rantai makanan sekitar." },
+            { id: 61, kecId: 8, kategori: "Naturalis (Bakat)", teks: "Saya terampil bertahan hidup (survive) saat melakukan kemah di alam bebas dengan alat terbatas." },
+            { id: 62, kecId: 8, kategori: "Naturalis (Minat)", teks: "Saya sangat suka berkebun, memelihara hewan, atau mengunjungi cagar alam dan pantai." },
+            { id: 63, kecId: 8, kategori: "Naturalis (Minat)", teks: "Saya tertarik mempelajari isu pemanasan global, pelestarian satwa langka, atau daur ulang sampah." },
+            { id: 64, kecId: 8, kategori: "Naturalis (Minat)", teks: "Saya senang mengoleksi benda alam seperti batu hias, kerang, flora kering, atau mendaki gunung." },
+
+            // 9. EKSISTENSIAL
+            { id: 65, kecId: 9, kategori: "Eksistensial (Bakat)", teks: "Saya mampu merumuskan pandangan kritis mengenai tujuan hidup manusia di alam semesta." },
+            { id: 66, kecId: 9, kategori: "Eksistensial (Bakat)", teks: "Saya sanggup memahami konsep abstrak berskala besar seperti kematian, takdir, dan sejarah peradaban." },
+            { id: 67, kecId: 9, kategori: "Eksistensial (Bakat)", teks: "Saya mahir mengaitkan kejadian sehari-hari dengan nilai-nilai luhur moralitas/keagamaan." },
+            { id: 68, kecId: 9, kategori: "Eksistensial (Bakat)", teks: "Saya mampu menghargai sudut pandang filosofis yang berbeda tanpa perlu bersikap menghakimi." },
+            { id: 69, kecId: 9, kategori: "Eksistensial (Bakat)", teks: "Saya pandai memotivasi orang lain untuk melihat makna berharga di balik musibah yang mereka alami." },
+            { id: 70, kecId: 9, kategori: "Eksistensial (Minat)", teks: "Saya senang berdiskusi atau membaca buku tentang asal-usul alam semesta, metafisika, dan agama." },
+            { id: 71, kecId: 9, kategori: "Eksistensial (Minat)", teks: "Saya tertarik mengikuti seminar kebudayaan, retret keagamaan, atau meditasi kedamaian jiwa." },
+            { id: 72, kecId: 9, kategori: "Eksistensial (Minat)", teks: "Saya suka merenungkan kontribusi nyata apa yang bisa saya berikan bagi peradaban dunia sebelum meninggal." }
+        ];
+
+        let totalSoal = 72; 
+        let jawabanSiswa = {}; 
+        let indeksSekarang = 1;
+
+        function mulaiTes(e) {
+            e.preventDefault();
+            document.getElementById('section-biodata').classList.add('hidden');
+            document.getElementById('section-tes').classList.remove('hidden');
+            renderGridNavigasi();
+            tampilkanSoal(1);
+        }
+
+        function renderGridNavigasi() {
+            const grid = document.getElementById('grid-navigasi');
+            grid.innerHTML = '';
+            for (let i = 1; i <= totalSoal; i++) {
+                const box = document.createElement('button');
+                box.innerText = i;
+                box.id = `box-${i}`;
+                box.className = `w-10 h-10 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer ${jawabanSiswa[i] ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-slate-900'}`;
+                box.onclick = () => tampilkanSoal(i);
+                grid.appendChild(box);
+            }
+        }
+
+        function tampilkanSoal(no) {
+            indeksSekarang = no;
+            const soal = soalList[no - 1];
+
+            document.getElementById('judul-soal').innerText = `Soal No. ${soal.id}`;
+            document.getElementById('info-kategori').innerText = soal.kategori;
+            document.getElementById('teks-soal').innerText = soal.teks;
+            document.getElementById('progres-teks').innerText = `${no} / ${totalSoal}`;
+
+            const radios = document.getElementsByName('jawaban');
+            radios.forEach(r => {
+                r.checked = false;
+                if (r.value == jawabanSiswa[no]) r.checked = true;
+                
+                r.onclick = () => {
+                    jawabanSiswa[no] = parseInt(r.value);
+                    updateGridIndikator(no);
+                };
+            });
+
+            document.getElementById('btn-prev').disabled = (no === 1);
+            if (no === totalSoal) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+
+            for (let i = 1; i <= totalSoal; i++) {
+                const box = document.getElementById(`box-${i}`);
+                if (i === no) {
+                    box.classList.add('ring-4', 'ring-indigo-600', 'scale-110', 'z-10');
+                } else {
+                    box.classList.remove('ring-4', 'ring-indigo-600', 'scale-110', 'z-10');
+                }
+            }
+        }
+
+        function updateGridIndikator(no) {
+            const box = document.getElementById(`box-${no}`);
+            if (jawabanSiswa[no]) {
+                box.classList.remove('bg-amber-400', 'text-slate-900');
+                box.classList.add('bg-emerald-500', 'text-white');
+            }
+        }
+
+        function soalSelanjutnya() {
+            if (indeksSekarang < totalSoal) tampilkanSoal(indeksSekarang + 1);
+        }
+
+        function soalSebelumnya() {
+            if (indeksSekarang > 1) tampilkanSoal(indeksSekarang - 1);
+        }
+
+        // FUNGSI UNTUK GENERATE TANGGAL INDONESIA SECARA OTOMATIS
+        function dapatkanTanggalHariIni() {
+            const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+            const d = new Date();
+            const tanggal = d.getDate();
+            const bulan = namaBulan[d.getMonth()];
+            const tahun = d.getFullYear();
+            return `${tanggal} ${bulan} ${tahun}`;
+        }
+
+        function hitungHasil() {
+            let belumDiisi = [];
+            for (let i = 1; i <= totalSoal; i++) {
+                if (!jawabanSiswa[i]) belumDiisi.push(i);
+            }
+
+            if (belumDiisi.length > 0) {
+                alert(`Anda belum menjawab ${belumDiisi.length} nomor soal! Silakan lengkapi soal nomor: ${belumDiisi.slice(0,5).join(', ')}...`);
+                tampilkanSoal(belumDiisi[0]);
+                return;
+            }
+
+            let skorKecerdasan = {};
+            for (let kId in dataKecerdasan) {
+                skorKecerdasan[kId] = 0;
+            }
+
+            soalList.forEach(soal => {
+                skorKecerdasan[soal.kecId] += jawabanSiswa[soal.id];
+            });
+
+            let totalSkorIPA = 0;
+            let totalSkorIPS = 0;
+            let tbody = document.getElementById('tabel-skor-body');
+            tbody.innerHTML = '';
+
+            for (let kId in dataKecerdasan) {
+                let d = dataKecerdasan[kId];
+                let persentase = Math.round((skorKecerdasan[kId] / 32) * 100);
+
+                if (d.tipe === "IPA") totalSkorIPA += skorKecerdasan[kId];
+                else totalSkorIPS += skorKecerdasan[kId];
+
+                let row = `
+                    <tr class="border-b border-slate-300 hover:bg-slate-50">
+                        <td class="p-3 font-semibold text-slate-900">${d.nama} <span class="text-[10px] font-bold text-indigo-600 block">[Rumpun ${d.tipe}]</span></td>
+                        <td class="p-3">
+                            <div class="flex items-center gap-2">
+                                <div class="w-full bg-slate-200 h-3 rounded-full overflow-hidden border border-slate-300">
+                                    <div class="bg-indigo-600 h-3 rounded-full" style="width: ${persentase}%"></div>
+                                </div>
+                                <span class="font-extrabold text-slate-800 text-xs">${persentase}%</span>
+                            </div>
+                        </td>
+                        <td class="p-3 text-slate-600 text-xs">${d.eskul}</td>
+                        <td class="p-3 text-slate-700 font-medium text-xs">${d.kuliah}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            }
+
+            let rekomendasiAkhir = totalSkorIPA >= totalSkorIPS ? "MIPA (MATEMATIKA DAN ILMU PENGETAHUAN ALAM)" : "IPS (ILMU PENGETAHUAN SOSIAL)";
+            let deskripsiPenjurusan = totalSkorIPA >= totalSkorIPS 
+                ? "Berdasarkan akumulasi nilai potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Eksakta (Logika, Spasial, Visual, dan Alam). Anda disarankan untuk masuk ke Jurusan MIPA."
+                : "Berdasarkan akumulasi nilai potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Sosial-Humaniora (Bahasa, Interpersonal, Intrapersonal, Musikal, dan Filsafat). Anda disarankan untuk masuk ke Jurusan IPS.";
+
+            // Pasang Biodata ke area hasil laporan
+            document.getElementById('res-nama').innerText = document.getElementById('bio-nama').value;
+            document.getElementById('res-nisn').innerText = document.getElementById('bio-nisn').value;
+            document.getElementById('res-sekolah').innerText = document.getElementById('bio-sekolah').value;
+            document.getElementById('ttd-nama').innerText = document.getElementById('bio-nama').value;
+            
+            document.getElementById('res-rekomendasi').innerText = rekomendasiAkhir;
+            document.getElementById('res-deskripsi-jurusan').innerText = deskripsiPenjurusan;
+
+            // Memasang tanggal pengerjaan otomatis hari ini
+            document.getElementById('tanggal-cetak').innerText = dapatkanTanggalHariIni();
+
+            document.getElementById('section-biodata').classList.add('hidden');
+            document.getElementById('section-tes').classList.remove('hidden');
+            
+            // Alur perpindahan halaman hasil
+            document.getElementById('section-tes').classList.add('hidden');
+            document.getElementById('section-hasil').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function downloadPDF() {
+            const namaSiswa = document.getElementById('bio-nama').value || 'Siswa';
+            const judulAsli = document.title;
+            document.title = `Hasil_Tes_Bakat_Minat_SMAN11_${namaSiswa.replace(/\s+/g, '_')}`;
+            
+            // Panggil dialog cetak sistem komputer bawaan
+            window.print();
+            
+            document.title = judulAsli;
+        }
+
+        function kembaliKeAwal() {
+            if (confirm("Apakah Anda yakin ingin kembali? Semua jawaban saat ini akan direset.")) {
+                jawabanSiswa = {};
+                document.getElementById('form-biodata').reset();
+                document.getElementById('section-hasil').classList.add('hidden');
+                document.getElementById('section-tes').classList.add('hidden');
+                document.getElementById('section-biodata').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
