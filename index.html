@@ -341,7 +341,7 @@
             { id: 67, kecId: 9, kategori: "Eksistensial (Bakat)", teks: "Saya mahir mengaitkan kejadian sehari-hari dengan nilai-nilai luhur moralitas/keagamaan." },
             { id: 68, kecId: 9, kategori: "Eksistensial (Bakat)", teks: "Saya mampu menghargai sudut pandang filosofis yang berbeda tanpa perlu bersikap menghakimi." },
             { id: 69, kecId: 9, kategori: "Eksistensial (Bakat)", teks: "Saya pandai memotivasi orang lain untuk melihat makna berharga di balik musibah yang mereka alami." },
-            { id: 70, kecId: 9, kategori: "Eksistensial (Minat)", teks: "Saya senang berdiskusi atau membaca buku tentang asal-usul alam semesta, metafisika, dan agama." },
+            { id: 70, kecId: 9, kategori: "Eksistensial (Minat)", teks: "Saya senang berdiskusi atau membaca buku tentang asal-usul alam semesta, metafisika, and agama." },
             { id: 71, kecId: 9, kategori: "Eksistensial (Minat)", teks: "Saya tertarik mengikuti seminar kebudayaan, retret keagamaan, atau meditasi kedamaian jiwa." },
             { id: 72, kecId: 9, kategori: "Eksistensial (Minat)", teks: "Saya suka merenungkan kontribusi nyata apa yang bisa saya berikan bagi peradaban dunia sebelum meninggal." }
         ];
@@ -502,20 +502,45 @@
                 ? "Berdasarkan analisis rata-rata potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Eksakta (Logika, Spasial, Visual, dan Alam). Anda disarankan untuk masuk ke Jurusan MIPA."
                 : "Berdasarkan analisis rata-rata potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Sosial-Humaniora (Bahasa, Interpersonal, Intrapersonal, Musikal, dan Filsafat). Anda disarankan untuk masuk ke Jurusan IPS.";
 
+            // Ambil nilai biodata siswa
+            let vNama = document.getElementById('bio-nama').value;
+            let vNisn = document.getElementById('bio-nisn').value;
+            let vKelas = document.getElementById('bio-kelas').value;
+
             // Sinkronisasi data ke tampilan ringkasan dan PDF hasil
-            document.getElementById('res-nama').innerText = document.getElementById('bio-nama').value;
-            document.getElementById('res-nisn').innerText = document.getElementById('bio-nisn').value;
-            document.getElementById('res-kelas').innerText = document.getElementById('bio-kelas').value;
-            document.getElementById('ttd-nama').innerText = document.getElementById('bio-nama').value;
+            document.getElementById('res-nama').innerText = vNama;
+            document.getElementById('res-nisn').innerText = vNisn;
+            document.getElementById('res-kelas').innerText = vKelas;
+            document.getElementById('ttd-nama').innerText = vNama;
             
             document.getElementById('res-rekomendasi').innerText = rekomendasiAkhir;
             document.getElementById('res-deskripsi-jurusan').innerText = deskripsiPenjurusan;
-
             document.getElementById('tanggal-cetak').innerText = dapatkanTanggalHariIni();
 
+            // =======================================================
+            // SISTEM OTOMATISASI KIRIM DATA KE GOOGLE SPREADSHEET
+            // =======================================================
+            // PENTING: Ganti tulisan di bawah ini dengan URL Web App dari Google Apps Script Anda:
+            const urlGoogleScript = "https://script.google.com/macros/s/AKfycbwt11cCyrTyxL3cz_w83lDC82mlBK5GZgZWRE9R04GfubIGcvjqB9iXjx2FlelOV-2g/exec";
+
+            let dataKirim = {
+                nama: vNama,
+                nisn: vNisn,
+                kelas: vKelas,
+                rekomendasi: rekomendasiAkhir,
+                deskripsi: deskripsiPenjurusan
+            };
+
+            // Mengirim data di latar belakang agar rekap spreadsheet otomatis terisi
+            fetch(urlGoogleScript, {
+                method: "POST",
+                body: JSON.stringify(dataKirim)
+            })
+            .then(res => console.log("Data sukses terkirim ke Spreadsheet sekolah."))
+            .catch(err => console.log("Gagal terhubung ke database: ", err));
+            // =======================================================
+
             document.getElementById('section-biodata').classList.add('hidden');
-            document.getElementById('section-tes').classList.remove('hidden');
-            
             document.getElementById('section-tes').classList.add('hidden');
             document.getElementById('section-hasil').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
