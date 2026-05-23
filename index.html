@@ -249,7 +249,7 @@
             4: { nama: "Kinestetik (Jasmani)", tipe: "IPS", eskul: "Futsal, Basket, Paskibraka, Silat", kuliah: "Ilmu Keolahragaan, Fisioterapi, Militer/Kepolisian" },
             5: { nama: "Musikal", tipe: "IPS", eskul: "Paduan Suara, Band, Marching Band", kuliah: "Seni Musik, Musikologi, Audio Engineering" },
             6: { nama: "Interpersonal (Sosial)", tipe: "IPS", eskul: "OSIS, MPK, PMR, Pramuka", kuliah: "Psikologi, Manajemen, Sosiologi, Ilmu Politik" },
-            7: { nama: "Intrapersonal (Mandiri)", tipe: "IPS", eskul: "Klub Penulis, Rohis/Rokris", kuliah: "Psikologi Klinis, Filsafat, Bimbingan Konseling" },
+            7: { nama: "Intrapersonal (Mandiri)", tipe: "IPS", eskul: "Klub Penulis, Rohis/Rohkris", kuliah: "Psikologi Klinis, Filsafat, Bimbingan Konseling" },
             8: { nama: "Naturalis (Alam)", tipe: "IPA", eskul: "Pencinta Alam (Sispala), Go-Green", kuliah: "Kedokteran Hewan, Biologi, Pertanian, Kehutanan" },
             9: { nama: "Eksistensial", tipe: "IPS", eskul: "Forum Diskusi Sosial, Karya Tulis Ilmiah", kuliah: "Antropologi, Sosiologi, Ilmu Sejarah, Filsafat" }
         };
@@ -426,7 +426,6 @@
             if (indeksSekarang > 1) tampilkanSoal(indeksSekarang - 1);
         }
 
-        // FUNGSI UNTUK GENERATE TANGGAL INDONESIA SECARA OTOMATIS
         function dapatkanTanggalHariIni() {
             const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
             const d = new Date();
@@ -457,8 +456,12 @@
                 skorKecerdasan[soal.kecId] += jawabanSiswa[soal.id];
             });
 
+            // SISTEM BARU: Menghitung rata-rata berbobot agar seimbang antara IPA dan IPS
             let totalSkorIPA = 0;
+            let jumlahKategoriIPA = 0;
             let totalSkorIPS = 0;
+            let jumlahKategoriIPS = 0;
+
             let tbody = document.getElementById('tabel-skor-body');
             tbody.innerHTML = '';
 
@@ -466,8 +469,13 @@
                 let d = dataKecerdasan[kId];
                 let persentase = Math.round((skorKecerdasan[kId] / 32) * 100);
 
-                if (d.tipe === "IPA") totalSkorIPA += skorKecerdasan[kId];
-                else totalSkorIPS += skorKecerdasan[kId];
+                if (d.tipe === "IPA") {
+                    totalSkorIPA += skorKecerdasan[kId];
+                    jumlahKategoriIPA++;
+                } else {
+                    totalSkorIPS += skorKecerdasan[kId];
+                    jumlahKategoriIPS++;
+                }
 
                 let row = `
                     <tr class="border-b border-slate-300 hover:bg-slate-50">
@@ -487,12 +495,15 @@
                 tbody.innerHTML += row;
             }
 
-            let rekomendasiAkhir = totalSkorIPA >= totalSkorIPS ? "MIPA (MATEMATIKA DAN ILMU PENGETAHUAN ALAM)" : "IPS (ILMU PENGETAHUAN SOSIAL)";
-            let deskripsiPenjurusan = totalSkorIPA >= totalSkorIPS 
-                ? "Berdasarkan akumulasi nilai potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Eksakta (Logika, Spasial, Visual, dan Alam). Anda disarankan untuk masuk ke Jurusan MIPA."
-                : "Berdasarkan akumulasi nilai potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Sosial-Humaniora (Bahasa, Interpersonal, Intrapersonal, Musikal, dan Filsafat). Anda disarankan untuk masuk ke Jurusan IPS.";
+            // Membandingkan nilai rata-rata murni tiap rumpun (Penyeimbang Adil)
+            let rataRataIPA = totalSkorIPA / jumlahKategoriIPA;
+            let rataRataIPS = totalSkorIPS / jumlahKategoriIPS;
 
-            // Pasang Biodata ke area hasil laporan
+            let rekomendasiAkhir = rataRataIPA >= rataRataIPS ? "MIPA (MATEMATIKA DAN ILMU PENGETAHUAN ALAM)" : "IPS (ILMU PENGETAHUAN SOSIAL)";
+            let deskripsiPenjurusan = rataRataIPA >= rataRataIPS 
+                ? "Berdasarkan analisis rata-rata potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Eksakta (Logika, Spasial, Visual, dan Alam). Anda disarankan untuk masuk ke Jurusan MIPA."
+                : "Berdasarkan analisis rata-rata potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Sosial-Humaniora (Bahasa, Interpersonal, Intrapersonal, Musikal, dan Filsafat). Anda disarankan untuk masuk ke Jurusan IPS.";
+
             document.getElementById('res-nama').innerText = document.getElementById('bio-nama').value;
             document.getElementById('res-nisn').innerText = document.getElementById('bio-nisn').value;
             document.getElementById('res-sekolah').innerText = document.getElementById('bio-sekolah').value;
@@ -501,13 +512,11 @@
             document.getElementById('res-rekomendasi').innerText = rekomendasiAkhir;
             document.getElementById('res-deskripsi-jurusan').innerText = deskripsiPenjurusan;
 
-            // Memasang tanggal pengerjaan otomatis hari ini
             document.getElementById('tanggal-cetak').innerText = dapatkanTanggalHariIni();
 
             document.getElementById('section-biodata').classList.add('hidden');
             document.getElementById('section-tes').classList.remove('hidden');
             
-            // Alur perpindahan halaman hasil
             document.getElementById('section-tes').classList.add('hidden');
             document.getElementById('section-hasil').classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -517,10 +526,7 @@
             const namaSiswa = document.getElementById('bio-nama').value || 'Siswa';
             const judulAsli = document.title;
             document.title = `Hasil_Tes_Bakat_Minat_SMAN11_${namaSiswa.replace(/\s+/g, '_')}`;
-            
-            // Panggil dialog cetak sistem komputer bawaan
             window.print();
-            
             document.title = judulAsli;
         }
 
