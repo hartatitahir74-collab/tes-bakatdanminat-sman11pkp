@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TES BAKAT DAN MINAT SMAN 11 PANGKAJENE DAN KEPULAUAN</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Inter', sans-serif; }
         
@@ -194,6 +194,7 @@
                                     <th class="p-3 font-semibold w-1/4">Grafik Persentase</th>
                                     <th class="p-3 font-semibold">Saran Kegiatan Ekstrakurikuler</th>
                                     <th class="p-3 font-semibold">Rekomendasi Program Studi Kuliah</th>
+                                    <th class="p-3 font-semibold">Prospek Profesi / Karier</th>
                                 </tr>
                             </thead>
                             <tbody id="tabel-skor-body">
@@ -243,15 +244,15 @@
 
     <script>
         const dataKecerdasan = {
-            1: { nama: "Linguistik (Bahasa)", tipe: "IPS", eskul: "Debat, Jurnalistik, KIR Sosial", kuliah: "Hukum, Komunikasi, Sastra, Hubungan Internasional" },
-            2: { nama: "Logis-Matematis", tipe: "IPA", eskul: "Olimpiade Sains, Robotik, KIR Sains", kuliah: "Matematika, Teknik Informatika, Akuntansi, Fisika" },
-            3: { nama: "Visual-Spasial", tipe: "IPA", eskul: "Fotografi, Desain Grafis, Seni Rupa", kuliah: "Arsitektur, DKV, Teknik Sipil, Perencanaan Wilayah" },
-            4: { nama: "Kinestetik (Jasmani)", tipe: "IPS", eskul: "Futsal, Basket, Paskibraka, Silat", kuliah: "Ilmu Keolahragaan, Fisioterapi, Militer/Kepolisian" },
-            5: { nama: "Musikal", tipe: "IPS", eskul: "Paduan Suara, Band, Marching Band", kuliah: "Seni Musik, Musikologi, Audio Engineering" },
-            6: { nama: "Interpersonal (Sosial)", tipe: "IPS", eskul: "OSIS, MPK, PMR, Pramuka", kuliah: "Psikologi, Manajemen, Sosiologi, Ilmu Politik" },
-            7: { nama: "Intrapersonal (Mandiri)", tipe: "IPS", eskul: "Klub Penulis, Rohis/Rohkris", kuliah: "Psikologi Klinis, Filsafat, Bimbingan Konseling" },
-            8: { nama: "Naturalis (Alam)", tipe: "IPA", eskul: "Pencinta Alam (Sispala), Go-Green", kuliah: "Kedokteran Hewan, Biologi, Pertanian, Kehutanan" },
-            9: { nama: "Eksistensial", tipe: "IPS", eskul: "Forum Diskusi Sosial, Karya Tulis Ilmiah", kuliah: "Antropologi, Sosiologi, Ilmu Sejarah, Filsafat" }
+            1: { nama: "Linguistik (Bahasa)", tipe: "IPS", eskul: "Debat, Jurnalistik, KIR Sosial", kuliah: "Hukum, Komunikasi, Sastra, Hubungan Internasional", profesi: "Penulis, Jurnalis, Pengacara, Editor, Public Relations" },
+            2: { nama: "Logis-Matematis", tipe: "IPA", eskul: "Olimpiade Sains, Robotik, KIR Sains", kuliah: "Matematika, Teknik Informatika, Akuntansi, Fisika", profesi: "Programmer, Akuntan, Data Analyst, Ilmuwan, Auditor" },
+            3: { nama: "Visual-Spasial", tipe: "IPA", eskul: "Fotografi, Desain Grafis, Seni Rupa", kuliah: "Arsitektur, DKV, Teknik Sipil, Perencanaan Wilayah", profesi: "Arsitek, Desainer Grafis, Animator, Fotografer, Surveyor" },
+            4: { nama: "Kinestetik (Jasmani)", tipe: "IPS", eskul: "Futsal, Basket, Paskibraka, Silat", kuliah: "Ilmu Keolahragaan, Fisioterapi, Militer/Kepolisian", profesi: "Atlet, Fisioterapis, Polisi/TNI, Aktor, Pengrajin" },
+            5: { nama: "Musikal", tipe: "IPS", eskul: "Paduan Suara, Band, Marching Band", kuliah: "Seni Musik, Musikologi, Audio Engineering", profesi: "Musician, Komposer, Sound Engineer, Guru Musik, Aransemen" },
+            6: { nama: "Interpersonal (Sosial)", tipe: "IPS", eskul: "OSIS, MPK, PMR, Pramuka", kuliah: "Psikologi, Manajemen, Sosiologi, Ilmu Politik", profesi: "Manajer HRD, Konsultan, Guru/Dosen, Politikus, Pekerja Sosial" },
+            7: { nama: "Intrapersonal (Mandiri)", tipe: "IPS", eskul: "Klub Penulis, Rohis/Rohkris", kuliah: "Psikologi Klinis, Filsafat, Bimbingan Konseling", profesi: "Psikolog, Konselor BK, Penulis Buku, Peneliti, Entrepreneur" },
+            8: { nama: "Naturalis (Alam)", tipe: "IPA", eskul: "Pencinta Alam (Sispala), Go-Green", kuliah: "Kedokteran Hewan, Biologi, Pertanian, Kehutanan", profesi: "Dokter Hewan, Ahli Biologi, Petani Modern, Konservator Alam" },
+            9: { nama: "Eksistensial", tipe: "IPS", eskul: "Forum Diskusi Sosial, Karya Tulis Ilmiah", kuliah: "Antropologi, Sosiologi, Ilmu Sejarah, Filsafat", profesi: "Filsuf, Teolog, Peneliti Sosial, Antropolog, Aktivis Kemanusiaan" }
         };
 
         const soalList = [
@@ -289,7 +290,7 @@
             { id: 25, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya memiliki koordinasi tubuh yang baik saat berolahraga atau menari." },
             { id: 26, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya terampil menggunakan alat perkakas, jarum jahit, atau merakit bagian mesin kecil." },
             { id: 27, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya mampu meniru gerakan fisik atau bahasa tubuh orang lain secara cepat." },
-            { id: 28, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya memiliki keseimbangan, kekuatan, dan ketahanan fisik yang di atas rata-rata." },
+            { id: 28, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya memiliki keseimbangan, kekuatan, and ketahanan fisik yang di atas rata-rata." },
             { id: 29, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya dapat menyampaikan ekspresi emosi secara meyakinkan lewat mimik muka dan gestur tubuh." },
             { id: 30, kecId: 4, kategori: "Kinestetik (Minat)", teks: "Saya lebih menyukai aktivitas lapangan yang bergerak bebas daripada duduk diam di kelas." },
             { id: 31, kecId: 4, kategori: "Kinestetik (Minat)", teks: "Saya gemar berolahraga, menari tradisional, melakukan aksi drama teater, atau bela diri." },
@@ -489,6 +490,7 @@
                         </td>
                         <td class="p-3 text-slate-600 text-xs">${d.eskul}</td>
                         <td class="p-3 text-slate-700 font-medium text-xs">${d.kuliah}</td>
+                        <td class="p-3 text-slate-600 text-xs font-normal">${d.profesi}</td>
                     </tr>
                 `;
                 tbody.innerHTML += row;
@@ -518,25 +520,69 @@
             document.getElementById('tanggal-cetak').innerText = dapatkanTanggalHariIni();
 
             // =======================================================
-            // SISTEM OTOMATISASI KIRIM DATA KE GOOGLE SPREADSHEET
+            // SISTEM OTOMATISASI KIRIM DATA KE GOOGLE SPREADSHEET (VERSI PENUH + PROFESI)
             // =======================================================
             // PENTING: Ganti tulisan di bawah ini dengan URL Web App dari Google Apps Script Anda:
-            const urlGoogleScript = "https://script.google.com/macros/s/AKfycbwt11cCyrTyxL3cz_w83lDC82mlBK5GZgZWRE9R04GfubIGcvjqB9iXjx2FlelOV-2g/exec";
+            const urlGoogleScript = "https://script.google.com/macros/s/AKfycbwVDctZDMCE0v_6vePmk_ASTSDDAJ2tegOnzsOHG-9Wo0JXvj2r3PsktP98L7HbZd1V/exec";
 
             let dataKirim = {
                 nama: vNama,
                 nisn: vNisn,
                 kelas: vKelas,
                 rekomendasi: rekomendasiAkhir,
-                deskripsi: deskripsiPenjurusan
+                deskripsi: deskripsiPenjurusan,
+                
+                // Persentase %
+                p_linguistik: Math.round((skorKecerdasan[1] / 32) * 100) + "%",
+                p_logis: Math.round((skorKecerdasan[2] / 32) * 100) + "%",
+                p_visual: Math.round((skorKecerdasan[3] / 32) * 100) + "%",
+                p_kinestetik: Math.round((skorKecerdasan[4] / 32) * 100) + "%",
+                p_musikal: Math.round((skorKecerdasan[5] / 32) * 100) + "%",
+                p_interpersonal: Math.round((skorKecerdasan[6] / 32) * 100) + "%",
+                p_intrapersonal: Math.round((skorKecerdasan[7] / 32) * 100) + "%",
+                p_naturalis: Math.round((skorKecerdasan[8] / 32) * 100) + "%",
+                p_eksistensial: Math.round((skorKecerdasan[9] / 32) * 100) + "%",
+                
+                // Saran Ekskul
+                eskul_linguistik: dataKecerdasan[1].eskul,
+                eskul_logis: dataKecerdasan[2].eskul,
+                eskul_visual: dataKecerdasan[3].eskul,
+                eskul_kinestetik: dataKecerdasan[4].eskul,
+                eskul_musikal: dataKecerdasan[5].eskul,
+                eskul_interpersonal: dataKecerdasan[6].eskul,
+                eskul_intrapersonal: dataKecerdasan[7].eskul,
+                eskul_naturalis: dataKecerdasan[8].eskul,
+                eskul_eksistensial: dataKecerdasan[9].eskul,
+
+                // Rekomendasi Jurusan Kuliah
+                kuliah_linguistik: dataKecerdasan[1].kuliah,
+                kuliah_logis: dataKecerdasan[2].kuliah,
+                kuliah_visual: dataKecerdasan[3].kuliah,
+                kuliah_kinestetik: dataKecerdasan[4].kuliah,
+                kuliah_musikal: dataKecerdasan[5].kuliah,
+                kuliah_interpersonal: dataKecerdasan[6].kuliah,
+                kuliah_intrapersonal: dataKecerdasan[7].kuliah,
+                kuliah_naturalis: dataKecerdasan[8].kuliah,
+                kuliah_eksistensial: dataKecerdasan[9].kuliah,
+
+                // Prospek Profesi/Karier Masa Depan
+                profesi_linguistik: dataKecerdasan[1].profesi,
+                profesi_logis: dataKecerdasan[2].profesi,
+                profesi_visual: dataKecerdasan[3].profesi,
+                profesi_kinestetik: dataKecerdasan[4].profesi,
+                profesi_musikal: dataKecerdasan[5].profesi,
+                profesi_interpersonal: dataKecerdasan[6].profesi,
+                profesi_intrapersonal: dataKecerdasan[7].profesi,
+                profesi_naturalis: dataKecerdasan[8].profesi,
+                profesi_eksistensial: dataKecerdasan[9].profesi
             };
 
-            // Mengirim data di latar belakang agar rekap spreadsheet otomatis terisi
+            // Mengirim data di latar belakang
             fetch(urlGoogleScript, {
                 method: "POST",
                 body: JSON.stringify(dataKirim)
             })
-            .then(res => console.log("Data sukses terkirim ke Spreadsheet sekolah."))
+            .then(res => console.log("Data sukses terkirim lengkap ke Spreadsheet."))
             .catch(err => console.log("Gagal terhubung ke database: ", err));
             // =======================================================
 
