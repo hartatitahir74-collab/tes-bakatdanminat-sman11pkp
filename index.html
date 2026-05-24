@@ -9,17 +9,15 @@
     <style>
         body { font-family: 'Inter', sans-serif; }
         
-        /* CSS KHUSUS CETAK PDF: Memastikan isi tidak kosong dan rapi */
+        /* CSS KHUSUS CETAK PDF */
         @media print {
             body {
                 background: white !important;
                 color: black !important;
             }
-            /* Sembunyikan Header sekolah atas, footer, petunjuk, dan semua tombol saat jadi PDF */
             header, footer, .no-print, #section-biodata, #section-tes, .action-buttons, #petunjuk-pengerjaan {
                 display: none !important;
             }
-            /* Tampilkan HANYA area hasil laporan */
             #section-hasil {
                 display: block !important;
                 border: none !important;
@@ -31,7 +29,6 @@
                 padding: 0 !important;
                 margin: 0 !important;
             }
-            /* Supaya warna background grafik persentase tetap muncul di PDF */
             * {
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
@@ -41,12 +38,14 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
 
-    <header class="bg-gradient-to-r from-blue-900 to-indigo-800 text-white py-14 px-4 shadow-lg text-center">
-        <div class="max-w-4xl mx-auto">
-            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight uppercase leading-tight">
+    <header class="bg-gradient-to-r from-blue-900 to-indigo-800 text-white py-12 px-4 shadow-lg text-center">
+        <div class="max-w-4xl mx-auto flex flex-col items-center">
+            <img src="https://www.dbl.id/uploads/school/67143/175-SMAN_11_PANGKEP.jpg" alt="Logo SMAN 11 Pangkep" class="h-24 w-auto mb-4 drop-shadow-md onerror="this.style.display='none'">
+            
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight uppercase leading-tight">
                 TES BAKAT DAN MINAT <br class="hidden md:inline"> SMAN 11 PANGKAJENE DAN KEPULAUAN
             </h1>
-            <p class="text-blue-100 mt-4 text-sm md:text-base font-normal max-w-2xl mx-auto leading-relaxed">
+            <p class="text-blue-100 mt-3 text-sm md:text-base font-normal max-w-2xl mx-auto leading-relaxed">
                 Tes Bakat dan Minat ini membantu anda menemukan potensi terbaik anda, pilihan jurusan sesuai kepribadian anda, rekomendasi ekstrakurikuler, dan pilihan jurusan di perguruan tinggi kedepannya.
             </p>
         </div>
@@ -155,8 +154,7 @@
 
             <div>
                 <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Peta Nomor Soal</h4>
-                <div id="grid-navigasi" class="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-12 gap-2">
-                    </div>
+                <div id="grid-navigasi" class="grid grid-cols-6 sm:grid-cols-9 md:grid-cols-12 gap-2"></div>
                 <div class="flex gap-4 mt-4 text-xs font-medium text-slate-500">
                     <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-emerald-500 rounded"></span> Sudah dikerjakan</div>
                     <div class="flex items-center gap-1.5"><span class="w-3 h-3 bg-amber-400 rounded"></span> Belum dikerjakan</div>
@@ -166,10 +164,14 @@
 
         <section id="section-hasil" class="hidden bg-white rounded-2xl shadow-xl p-6 md:p-10 border border-slate-100">
             <div id="pdf-area" class="p-2">
-                <div class="text-center border-b-4 border-slate-950 pb-6 mb-6">
-                    <h2 class="text-2xl font-black text-slate-950 uppercase tracking-tight">LAPORAN HASIL TES BAKAT DAN MINAT</h2>
-                    <h3 class="text-xl font-bold text-slate-800">SMAN 11 PANGKAJENE DAN KEPULAUAN</h3>
-                    <p class="text-xs text-slate-500 mt-1">Evaluasi Penjurusan Kelas X Berdasarkan Teori Multiple Intelligences Gardner</p>
+                
+                <div class="flex items-center justify-center gap-5 border-b-4 border-slate-950 pb-5 mb-6 text-center">
+                    <img src="https://www.dbl.id/uploads/school/67143/175-SMAN_11_PANGKEP.jpg" alt="Logo Sekolah" class="h-20 w-auto object-contain onerror="this.style.display='none'">
+                    <div>
+                        <h2 class="text-2xl font-black text-slate-950 uppercase tracking-tight">LAPORAN HASIL TES BAKAT DAN MINAT</h2>
+                        <h3 class="text-xl font-bold text-slate-800">SMAN 11 PANGKAJENE DAN KEPULAUAN</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Evaluasi Penjurusan Kelas X Berdasarkan Teori Multiple Intelligences Gardner</p>
+                    </div>
                 </div>
 
                 <div class="bg-slate-50 rounded-xl p-4 mb-6 grid grid-cols-1 md:grid-cols-3 gap-2 text-sm border border-slate-200">
@@ -197,8 +199,7 @@
                                     <th class="p-3 font-semibold">Prospek Profesi / Karier</th>
                                 </tr>
                             </thead>
-                            <tbody id="tabel-skor-body">
-                                </tbody>
+                            <tbody id="tabel-skor-body"></tbody>
                         </table>
                     </div>
                 </div>
@@ -248,7 +249,7 @@
             2: { nama: "Logis-Matematis", tipe: "IPA", eskul: "Olimpiade Sains, Robotik, KIR Sains", kuliah: "Matematika, Teknik Informatika, Akuntansi, Fisika", profesi: "Programmer, Akuntan, Data Analyst, Ilmuwan, Auditor" },
             3: { nama: "Visual-Spasial", tipe: "IPA", eskul: "Fotografi, Desain Grafis, Seni Rupa", kuliah: "Arsitektur, DKV, Teknik Sipil, Perencanaan Wilayah", profesi: "Arsitek, Desainer Grafis, Animator, Fotografer, Surveyor" },
             4: { nama: "Kinestetik (Jasmani)", tipe: "IPS", eskul: "Futsal, Basket, Paskibraka, Silat", kuliah: "Ilmu Keolahragaan, Fisioterapi, Militer/Kepolisian", profesi: "Atlet, Fisioterapis, Polisi/TNI, Aktor, Pengrajin" },
-            5: { nama: "Musikal", tipe: "IPS", eskul: "Paduan Suara, Band, Marching Band", kuliah: "Seni Musik, Musikologi, Audio Engineering", profesi: "Musician, Komposer, Sound Engineer, Guru Musik, Aransemen" },
+            5: { nama: "Musikal", tipe: "IPS", eskul: "Paduan Suara, Band, Marching Band", kuliah: "Seni Musik, Musikologi, Audio Engineering", profesi: "Musisi, Komposer, Sound Engineer, Guru Musik, Aransemen" },
             6: { nama: "Interpersonal (Sosial)", tipe: "IPS", eskul: "OSIS, MPK, PMR, Pramuka", kuliah: "Psikologi, Manajemen, Sosiologi, Ilmu Politik", profesi: "Manajer HRD, Konsultan, Guru/Dosen, Politikus, Pekerja Sosial" },
             7: { nama: "Intrapersonal (Mandiri)", tipe: "IPS", eskul: "Klub Penulis, Rohis/Rohkris", kuliah: "Psikologi Klinis, Filsafat, Bimbingan Konseling", profesi: "Psikolog, Konselor BK, Penulis Buku, Peneliti, Entrepreneur" },
             8: { nama: "Naturalis (Alam)", tipe: "IPA", eskul: "Pencinta Alam (Sispala), Go-Green", kuliah: "Kedokteran Hewan, Biologi, Pertanian, Kehutanan", profesi: "Dokter Hewan, Ahli Biologi, Petani Modern, Konservator Alam" },
@@ -290,7 +291,7 @@
             { id: 25, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya memiliki koordinasi tubuh yang baik saat berolahraga atau menari." },
             { id: 26, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya terampil menggunakan alat perkakas, jarum jahit, atau merakit bagian mesin kecil." },
             { id: 27, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya mampu meniru gerakan fisik atau bahasa tubuh orang lain secara cepat." },
-            { id: 28, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya memiliki keseimbangan, kekuatan, and ketahanan fisik yang di atas rata-rata." },
+            { id: 28, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya memiliki karena keseimbangan, kekuatan, and ketahanan fisik yang di atas rata-rata." },
             { id: 29, kecId: 4, kategori: "Kinestetik (Bakat)", teks: "Saya dapat menyampaikan ekspresi emosi secara meyakinkan lewat mimik muka dan gestur tubuh." },
             { id: 30, kecId: 4, kategori: "Kinestetik (Minat)", teks: "Saya lebih menyukai aktivitas lapangan yang bergerak bebas daripada duduk diam di kelas." },
             { id: 31, kecId: 4, kategori: "Kinestetik (Minat)", teks: "Saya gemar berolahraga, menari tradisional, melakukan aksi drama teater, atau bela diri." },
@@ -504,12 +505,10 @@
                 ? "Berdasarkan analisis rata-rata potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Eksakta (Logika, Spasial, Visual, dan Alam). Anda disarankan untuk masuk ke Jurusan MIPA."
                 : "Berdasarkan analisis rata-rata potensi, Anda menunjukkan kecenderungan kuat pada tipe kecerdasan Sosial-Humaniora (Bahasa, Interpersonal, Intrapersonal, Musikal, dan Filsafat). Anda disarankan untuk masuk ke Jurusan IPS.";
 
-            // Ambil nilai biodata siswa
             let vNama = document.getElementById('bio-nama').value;
             let vNisn = document.getElementById('bio-nisn').value;
             let vKelas = document.getElementById('bio-kelas').value;
 
-            // Sinkronisasi data ke tampilan ringkasan dan PDF hasil
             document.getElementById('res-nama').innerText = vNama;
             document.getElementById('res-nisn').innerText = vNisn;
             document.getElementById('res-kelas').innerText = vKelas;
@@ -520,10 +519,9 @@
             document.getElementById('tanggal-cetak').innerText = dapatkanTanggalHariIni();
 
             // =======================================================
-            // SISTEM OTOMATISASI KIRIM DATA KE GOOGLE SPREADSHEET (VERSI PENUH + PROFESI)
+            // SISTEM OTOMATISASI KIRIM DATA KE GOOGLE SPREADSHEET
             // =======================================================
-            // PENTING: Ganti tulisan di bawah ini dengan URL Web App dari Google Apps Script Anda:
-            const urlGoogleScript = "https://script.google.com/macros/s/AKfycbwVDctZDMCE0v_6vePmk_ASTSDDAJ2tegOnzsOHG-9Wo0JXvj2r3PsktP98L7HbZd1V/exec";
+            const urlGoogleScript = "https://script.google.com/macros/s/AKfycbzhxElVhPnOHz94HWScJl4sAev66PPvv4mUbzkmE_XNwCq4dv6v44WZoBNuHH0vNOcM/exec";
 
             let dataKirim = {
                 nama: vNama,
@@ -532,7 +530,6 @@
                 rekomendasi: rekomendasiAkhir,
                 deskripsi: deskripsiPenjurusan,
                 
-                // Persentase %
                 p_linguistik: Math.round((skorKecerdasan[1] / 32) * 100) + "%",
                 p_logis: Math.round((skorKecerdasan[2] / 32) * 100) + "%",
                 p_visual: Math.round((skorKecerdasan[3] / 32) * 100) + "%",
@@ -543,7 +540,6 @@
                 p_naturalis: Math.round((skorKecerdasan[8] / 32) * 100) + "%",
                 p_eksistensial: Math.round((skorKecerdasan[9] / 32) * 100) + "%",
                 
-                // Saran Ekskul
                 eskul_linguistik: dataKecerdasan[1].eskul,
                 eskul_logis: dataKecerdasan[2].eskul,
                 eskul_visual: dataKecerdasan[3].eskul,
@@ -554,7 +550,6 @@
                 eskul_naturalis: dataKecerdasan[8].eskul,
                 eskul_eksistensial: dataKecerdasan[9].eskul,
 
-                // Rekomendasi Jurusan Kuliah
                 kuliah_linguistik: dataKecerdasan[1].kuliah,
                 kuliah_logis: dataKecerdasan[2].kuliah,
                 kuliah_visual: dataKecerdasan[3].kuliah,
@@ -565,7 +560,6 @@
                 kuliah_naturalis: dataKecerdasan[8].kuliah,
                 kuliah_eksistensial: dataKecerdasan[9].kuliah,
 
-                // Prospek Profesi/Karier Masa Depan
                 profesi_linguistik: dataKecerdasan[1].profesi,
                 profesi_logis: dataKecerdasan[2].profesi,
                 profesi_visual: dataKecerdasan[3].profesi,
@@ -577,7 +571,6 @@
                 profesi_eksistensial: dataKecerdasan[9].profesi
             };
 
-            // Mengirim data di latar belakang
             fetch(urlGoogleScript, {
                 method: "POST",
                 body: JSON.stringify(dataKirim)
